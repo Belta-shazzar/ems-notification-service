@@ -29,7 +29,7 @@ public class EmailService {
         HR Team
         """, firstName, lastName, employeeId);
 
-      log.info("Email to be sent: {}", emailBody);
+      log.info("Email to be sent:\n {}", emailBody);
     } catch (Exception e) {
       log.error("Failed to send email to: {}. Error: {}", toEmail, e.getMessage());
     }
