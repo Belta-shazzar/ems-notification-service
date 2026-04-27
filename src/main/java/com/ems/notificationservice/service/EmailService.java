@@ -13,25 +13,46 @@ public class EmailService {
     try {
 
       String emailBody = String.format("""
-        Dear %s %s,
-        
-        Welcome to our company!
-        
-        Your employee account has been created successfully.
-        Employee ID: %s
-        
-        To access your account, kindly login with your email and password: password123
-        You're advised to change your password immediately for security purposes.
-        
-        This link will expire in 24 hours.
-        
-        Best regards,
-        HR Team
-        """, firstName, lastName, employeeId);
+              Dear %s %s,
+              
+              Welcome to our company!
+              
+              Your employee account has been created successfully.
+              Employee ID: %s
+              
+              To access your account, kindly login with your email and password: password123
+              You're advised to change your password immediately for security purposes.
+              
+              This link will expire in 24 hours.
+              
+              Best regards,
+              HR Team
+              """, firstName, lastName, employeeId);
 
-      log.info("Email to be sent:\n {}", emailBody);
+      log.info("Created employee email to be sent:\n {}", emailBody);
     } catch (Exception e) {
-      log.error("Failed to send email to: {}. Error: {}", toEmail, e.getMessage());
+      this.logFailedEmailError(e, toEmail);
     }
+  }
+
+  public void sendStatusUpdateEmail(String toEmail, String firstName, String status) {
+    try {
+      String emailBody = String.format("""
+              Dear %s,
+              
+              Your employee status has been updated to: %s.
+              
+              Best regards,
+              HR Team
+              """, firstName, status);
+
+      log.info("Updated status email to be sent:\n {}", emailBody);
+    } catch (Exception e) {
+      this.logFailedEmailError(e, toEmail);
+    }
+  }
+
+  private void logFailedEmailError(Exception e, String toEmail) {
+    log.error("Failed to send email to: {}. Error: {}", toEmail, e.getMessage());
   }
 }
